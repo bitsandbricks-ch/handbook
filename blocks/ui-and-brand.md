@@ -10,7 +10,7 @@
 
 CSS variables for greys, spacing, radii, fonts, status colours (ok, warn, error) and backgrounds,
 light and dark. Mantine apps load them through their theme; Vue apps through their stylesheet.
-Each app sets `--accent`.
+Each app sets `--accent`. An app may make dark its default theme. React Native apps read the same values from the JSON export ([0019](../decisions/0019-mobile-apps-with-expo.md)).
 
 ## UI rules
 
