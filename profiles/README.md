@@ -5,7 +5,7 @@
 | `web-app` | API, database, jobs, web frontend, components, tokens, auth, i18n, deploy | UI follows the brand guide; Playwright e2e tests | Hubra, Floorbit, Labdex |
 | `api-only` | API, database, jobs, auth, deploy, observability | OpenAPI is the contract; versioned paths | Hubra MCP |
 | `desktop` (proposed) | web frontend, components, tokens; packaged with Tauri | Signed builds, auto-update from signed releases | none yet |
-| `mobile` (proposed) | React Native with Expo; Capacitor when the app is mostly forms and lists | Store release flow, React Native versions of the core components | none yet |
+| `mobile` (proposed) | React Native with Expo; Capacitor when the app is mostly forms and lists | A shared TypeScript core with the web app; store release or a signed APK on the GitHub release with an in-app update check ([0019](../decisions/0019-mobile-apps-with-expo.md)) | Fooddex (first) |
 | `static-site` | Astro, tokens | Built and deployed by CI, no server | bitsandbricks.ch |
 | `cli-tool` | Python or Go | One install command, `--help` on every command, `--json` output | small scripts and helpers |
 | `multi-tool` | CLI, plus TUI and web app on the same core; API, database and web frontend blocks for the web part | One core library, interfaces stay thin: every action works from the CLI first, the TUI and web app call the same functions; one version and one package (extras such as `[tui,server]`); the web UI is built into the package and the Docker image | Mason (CLI, Textual TUI, Flask and Vue web app) |

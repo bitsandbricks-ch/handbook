@@ -7,7 +7,8 @@ Secure by design: everything starts closed and read-only, and each extra right i
 - **Deny by default.** Read-only first; each write ability is opted into separately. Infrastructure changes go through plan, approve and apply. Public production needs Mike's go-ahead.
 - **RBAC.** A permission is `resource:action` (`host:edit`). A role is a set of permissions. Users get roles through groups, scoped to a site, club or tenant. Built-in roles: `viewer`, `operator`, `admin`, `owner`. The server checks every request; hiding a button is not a check.
 - **Least access for machines.** Service accounts and API tokens are scoped, expiring, revocable and hashed at rest. Agents run as a limited user; root is a per-host opt-in on both ends.
-- **Sign-in.** SSO across apps where possible, MFA required for admins, sessions that expire.
+- **Sign-in.** SSO across apps where possible, MFA required for admins, sessions that expire. A single-household app may use local accounts with passkeys ([0020](../decisions/0020-local-accounts-for-household-apps.md)).
+- **Unofficial APIs and scraping.** Personal use, off by default, read-only first, fail gracefully ([0021](../decisions/0021-unofficial-apis-and-scraping.md)).
 - **Secrets.** Environment variables or `*_FILE`, a vault, never in a repo, screenshot or log. Each secret has an owner and a rotation plan.
 - **Web and data.** Validate all input (Pydantic, zod, or the schema library an existing app already uses, [0007](../decisions/0007-validation-library-per-app.md)), CSP, CSRF protection, rate limits, no secrets or personal data in logs.
 - **Audit.** Every write is logged with who, what and when, and kept for a set period.

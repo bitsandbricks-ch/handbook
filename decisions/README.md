@@ -20,3 +20,7 @@ Agents read these before proposing a change to a settled question.
 | [0015](0015-image-tags.md) | Image tags: `dev` and `sha-*` from `main`, versions promoted on release | 2026-11-24 |
 | [0016](0016-keyless-image-signing.md) | Images are signed keyless with cosign | 2026-11-24 |
 | [0017](0017-auto-merge-by-default.md) | Pull requests merge themselves once green (auto-merge) | 2026-11-25 |
+| [0018](0018-private-household-apps.md) | Personal and household apps may stay private | 2026-11-28 |
+| [0019](0019-mobile-apps-with-expo.md) | Mobile apps: Expo, a shared TypeScript core, direct APK installs | 2026-11-28 |
+| [0020](0020-local-accounts-for-household-apps.md) | Local accounts for single-household apps | 2026-11-28 |
+| [0021](0021-unofficial-apis-and-scraping.md) | Unofficial APIs and scraping | 2026-11-28 |

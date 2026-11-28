@@ -1,6 +1,6 @@
 # The mobile profile: what `mason check`, `mason doctor` and `mason sync` hold a repo to.
 # The rules themselves are in the chapters; README.md in this folder compares the profiles.
-description = "A mobile app with React Native and Expo"
+description = "A mobile app with React Native and Expo, sharing a TypeScript core with its web app (decision 0019)"
 status = "proposed"
 chapters = ["blocks/README.md", "blocks/ui-and-brand.md"]
 files = ["AGENTS.md", "CLAUDE.md", "README.md", "LICENSE|LICENSE.md", "SECURITY.md|.github/SECURITY.md", "renovate.json|.github/renovate.json|renovate.json5", ".pre-commit-config.yaml", ".editorconfig", "CHANGELOG.md|changelog.d"]
