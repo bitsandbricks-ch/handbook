@@ -24,7 +24,7 @@ namespace index, its domain map and its audit history.
 
 ## Namespaces and labels
 
-- One namespace per layer (`storage`, `security`, `system`, `ingress`, `platform`, `middleware`, `operations`); apps get one namespace each (`<app>` or `<app>-<env>`). A new layer is an architecture decision.
+- One namespace per layer (`storage`, `security`, `system`, `ingress`, `platform`, `middleware`, `operations`); apps get one namespace each (`app-<app>` or `app-<app>-<env>`). A new layer is an architecture decision. New namespaces carry the `app-` / `infra-` prefix; existing ones keep their names ([0022](../decisions/0022-namespace-name-prefixes.md)).
 - Namespaces are explicit manifests, never `createNamespace: true`.
 - Required labels on every namespace: `app.kubernetes.io/managed-by: flux`, `cluster.local/layer`, `cluster.local/owner`. Kyverno enforces them.
 - The namespace index in `CONVENTIONS.md` is updated in the same MR that adds or renames a namespace.

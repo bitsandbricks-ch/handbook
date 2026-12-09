@@ -2,7 +2,7 @@ apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: <app>-internal
-  namespace: <app>
+  namespace: app-<app>
   labels:
     traefik-instance: internal       # required; Kyverno and CI reject routes without it
 spec:
