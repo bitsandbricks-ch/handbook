@@ -7,7 +7,7 @@ applies after merge.
 
 1. Copy [templates/kubernetes/app/](../../templates/kubernetes/app/) to `kubernetes/apps/<app>/`
    (base plus `overlays/<env>/`, or flat for one environment).
-2. Set the namespace `<app>` or `<app>-<env>` with the three required labels.
+2. Set the namespace `app-<app>` or `app-<app>-<env>` with the three required labels.
 3. Point backing services at `platform` (`<service>.platform.svc.cluster.local`); don't run
    a private copy.
 4. Add the app folder to the `apps` tier.

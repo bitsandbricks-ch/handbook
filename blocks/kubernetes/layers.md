@@ -16,7 +16,7 @@ namespace per app) and `gitops` (vendor-named). A new tool joins the namespace o
 | `platform` | Backing services shared by several apps | Postgres, Valkey, RabbitMQ cluster |
 | `middleware` | Request-path services between ingress and apps | Authentik |
 | `operations` | Monitoring, dashboards, ops tools | Headlamp, Uptime Kuma, metrics and dashboards |
-| `apps` | Application workloads, one namespace each | `<app>` or `<app>-<env>` |
+| `apps` | Application workloads, one namespace each | `app-<app>` or `app-<app>-<env>` |
 | `gitops` | Agents installed by outside systems | `gitlab-agent-*` |
 
 A tool may write an object into another layer's namespace (a bouncer `Middleware` in
@@ -24,13 +24,20 @@ A tool may write an object into another layer's namespace (a bouncer `Middleware
 
 ## Naming
 
-- Infrastructure namespaces are the bare layer name. Charts that want their own namespace
-  (`cert-manager`, `longhorn-system`) are pinned to the layer's.
-- Apps use `<app>` (one environment) or `<app>-<env>` (`hubra-dev`, `hubra-prod`). Pick one
-  form per app. Per-app namespaces are the ResourceQuota and NetworkPolicy boundary, so the
-  apps layer is never merged.
+- **The label classifies, the name is for people.** Kyverno policies, dashboards, alerts and
+  queries select on `cluster.local/layer`, never on a name prefix ([0022](../../decisions/0022-namespace-name-prefixes.md)).
+- New app namespaces are `app-<app>` (one environment) or `app-<app>-<env>` (`app-hubra-dev`,
+  `app-hubra-prod`). Pick one form per app. Per-app namespaces are the ResourceQuota and
+  NetworkPolicy boundary, so the apps layer is never merged.
+- Layer namespaces are `infra-<layer>` on a new cluster. An existing cluster keeps its bare layer
+  names (`storage`, `platform`, ...). Charts that want their own namespace (`cert-manager`,
+  `longhorn-system`) are pinned to the layer's.
+- **Existing namespaces keep their names.** Kubernetes can't rename one; a cluster switches to the
+  prefixes when it is rebuilt, not in place.
 - Adding a namespace outside `apps` means adding a layer: an [architecture decision](../../decisions/),
-  plus the layer table, the Kyverno policy and the cluster's index in the same MR.
+  plus the layer table, the Kyverno policies and the cluster's index in the same MR.
+- Kyverno's `namespace-name-prefix` policy checks the prefix on new namespaces only (CREATE, Audit
+  first), with the existing names in its exclude lists.
 
 ## Declaring namespaces
 
@@ -67,6 +74,6 @@ Each cluster repo keeps a namespace index (namespace, layer, tools, Flux tier) i
 namespace.
 
 > **Renames:** once a namespace holds real data, renaming it recreates its PVCs. That needs a
-> backup and restore plan, not a rename.
+> backup and restore plan, not a rename; see [0022](../../decisions/0022-namespace-name-prefixes.md).
 
 > **Avoiding conflicts:** one file per namespace, one folder per tool; only the index is shared.
