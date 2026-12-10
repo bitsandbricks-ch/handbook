@@ -11,6 +11,7 @@ Secure by design: everything starts closed and read-only, and each extra right i
 - **Secrets.** Environment variables or `*_FILE`, a vault, never in a repo, screenshot or log. Each secret has an owner and a rotation plan.
 - **Web and data.** Validate all input (Pydantic, zod, or the schema library an existing app already uses, [0007](../decisions/0007-validation-library-per-app.md)), CSP, CSRF protection, rate limits, no secrets or personal data in logs.
 - **Audit.** Every write is logged with who, what and when, and kept for a set period.
+- **Cryptography.** NSA CNSA 2.0 ([0023](../decisions/0023-cnsa-2-0.md)): ML-KEM-1024, ML-DSA-87, LMS/XMSS for software signing, AES-256, SHA-384. Until a tool supports them: hybrid `SecP384r1MLKEM1024` first, P-384 or RSA 3072+ keys, never new Ed25519 or P-256 keys, nothing in plain text.
 - **Supply chain.** Pinned actions, signed releases and plugins, images signed keyless with cosign ([0016](../decisions/0016-keyless-image-signing.md)), an SBOM per image, dependency review on every PR. `CODEOWNERS` routes keys, signing, sign-in and plugin sandboxes to a security review; PRs that touch them say so.
 - **Threat model.** One page per app (`docs/threat-model.md`), updated when a new way in is added (API, agent, plugin, webhook).
 
@@ -21,3 +22,4 @@ Secure by design: everything starts closed and read-only, and each extra right i
 - [ ] Is every write audited?
 - [ ] Any new secret? Where does it live, who rotates it?
 - [ ] Any new input? Validated and size-limited?
+- [ ] Any new key, certificate or TLS setting? CNSA 2.0 or its listed interim ([0023](../decisions/0023-cnsa-2-0.md))?

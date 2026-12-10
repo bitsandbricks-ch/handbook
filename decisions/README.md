@@ -21,3 +21,4 @@ Agents read these before proposing a change to a settled question.
 | [0016](0016-keyless-image-signing.md) | Images are signed keyless with cosign | 2026-11-24 |
 | [0017](0017-auto-merge-by-default.md) | Pull requests merge themselves once green (auto-merge) | 2026-11-25 |
 | [0022](0022-namespace-name-prefixes.md) | New namespaces are `app-<app>` or `infra-<layer>`; existing ones keep their names | 2026-12-09 |
+| [0023](0023-cnsa-2-0.md) | Cryptography follows NSA CNSA 2.0, with P-384 and hybrid ML-KEM as the interim | 2026-12-09 |
